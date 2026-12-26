@@ -159,6 +159,6 @@ volumes:
     driver: local
     driver_opts:
       type: none
-      device: /root/Docker/jellyfin/jellyfin-web
+      device: /home/numair/services/jellyfin/jellyfin-web
       o: bind
 

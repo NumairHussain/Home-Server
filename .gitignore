@@ -1,4 +1,10 @@
+# Virtual Environment
 .venv/
+
+# Environment Variables
+.env
+
+# Jellyfin Stack
 jellyfin/cache/
 jellyfin/config/
 jellyfin/downloads/
@@ -10,11 +16,27 @@ jellyfin/qbittorrent/
 jellyfin/radarr/
 jellyfin/sonarr/
 jellyfin/media/
+
+# Olympus Minecraft World Data
 olympus/minecraft-data
 olympus/duck.log
 olympus/duck.sh
 olympus-server
+
+# Java Minecraft World Data
+blamp/data
+johnson/minecraft-data
+
+# Pi-hole etc files 
 pi-hole/etc-pihole
+
+# Github Runner Worker
 github-runner/_work
 github-runner/runner-config
-blamp/data
+
+# Actual Budget Data
+actual-budget/data
+
+# Nginx Certs and Secrets
+nginx/certs/
+nginx/secrets/

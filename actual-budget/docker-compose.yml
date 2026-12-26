@@ -1,0 +1,17 @@
+
+services:
+    actual-budget:
+        container_name: actual-budget
+        image: actualbudget/actual-server:latest-alpine
+        networks:
+            - media-net
+        ports:
+            - "5006:5006"
+        volumes:
+            - ./data:/data
+        environment:
+            - TZ=America/Detroit
+
+networks:
+    media-net:
+      external: true

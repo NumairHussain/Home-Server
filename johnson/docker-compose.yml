@@ -1,0 +1,31 @@
+services:
+  minecraft:
+    image: itzg/minecraft-server:latest
+    container_name: johnson
+    restart: unless-stopped
+
+    ports:
+      - "25566:25565/tcp"
+
+    environment:
+      EULA: "TRUE"
+      TYPE: "VANILLA"
+      VERSION: "26.4.1"
+      LEVEL: "johnson"
+      INIT_MEMORY: "1G"
+      MAX_MEMORY: "6G"
+      MAX_PLAYERS: "15"
+      DIFFICULTY: "normal"
+      MODE: "survival"
+      VIEW_DISTANCE: "8"
+      SIMULATION_DISTANCE: "6"
+      ENABLE_WHITELIST: "FALSE"
+      ONLINE_MODE: "TRUE"
+      TZ: "America/Detroit"
+
+    volumes:
+      - ./minecraft-data:/data
+
+    stdin_open: true
+    tty: true
+
