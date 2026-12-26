@@ -30,7 +30,7 @@ jobs:
             self-hosted,
             Linux,
             X64,
-            default
+            home-server
         ]
         steps:
         -   name: Checkout repository
