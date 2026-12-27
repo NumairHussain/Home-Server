@@ -1,4 +1,4 @@
-name: Deploy Services
+name: Check Status
 run-name: ${{ github.actor }} Deployed Services
 on:
     workflow_dispatch:
