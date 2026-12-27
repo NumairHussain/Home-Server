@@ -135,11 +135,13 @@ if [[ "$STACK" == "All Services" ]]; then
         exit 0
     fi
 
-    printf "\n"
-    printf "\n"
-    printf "\n"
-    printf "\n"
-
+    printf ".\n"
+    printf ".\n"
+    printf ".\n"
+    printf ".\n"
+    printf ".\n"
+    printf ".\n"
+    printf ".\n"
 
 # Validate an individual stack
 elif [[ -n "$STACK" && -n "${STACKS[$STACK]}" ]]; then
