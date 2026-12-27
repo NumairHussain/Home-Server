@@ -100,7 +100,12 @@ validate_stack() (
         printf "Stack Result:     PASSED\n"
         exit 0
     fi
-    printf "\n\n\n\n\n\n\n\n\n\n"
+    printf "."
+    printf "."
+    printf "."
+    printf "."
+    printf "."
+
 )
 
 # Validate all stacks
