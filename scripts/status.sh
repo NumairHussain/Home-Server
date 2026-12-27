@@ -100,12 +100,6 @@ validate_stack() (
         printf "Stack Result:     PASSED\n"
         exit 0
     fi
-    printf "."
-    printf "."
-    printf "."
-    printf "."
-    printf "."
-
 )
 
 # Validate all stacks
@@ -140,6 +134,12 @@ if [[ "$STACK" == "All Services" ]]; then
         printf "Final Result:  PASSED\n"
         exit 0
     fi
+
+    printf "\n"
+    printf "\n"
+    printf "\n"
+    printf "\n"
+
 
 # Validate an individual stack
 elif [[ -n "$STACK" && -n "${STACKS[$STACK]}" ]]; then
