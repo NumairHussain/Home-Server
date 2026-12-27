@@ -1,5 +1,5 @@
 name: Check Status
-run-name: ${{ github.actor }} Deployed Services
+run-name: ${{ github.actor }} Checked Services
 on:
     workflow_dispatch:
         inputs:
@@ -18,7 +18,7 @@ on:
                     - Pi-Hole
     
 jobs:
-    deploy_service:
+    check_status:
 
         runs-on: [
             self-hosted,

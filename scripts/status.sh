@@ -116,6 +116,8 @@ if [[ "$STACK" == "All Services" ]]; then
             ((failed_stacks+=1))
         fi
 
+    printf "\n\n"
+
     done < <(printf '%s\n' "${!STACKS[@]}" | sort)
 
     # Print overall summary
@@ -134,14 +136,6 @@ if [[ "$STACK" == "All Services" ]]; then
         printf "Final Result:  PASSED\n"
         exit 0
     fi
-
-    printf ".\n"
-    printf ".\n"
-    printf ".\n"
-    printf ".\n"
-    printf ".\n"
-    printf ".\n"
-    printf ".\n"
 
 # Validate an individual stack
 elif [[ -n "$STACK" && -n "${STACKS[$STACK]}" ]]; then
