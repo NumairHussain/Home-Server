@@ -1,0 +1,48 @@
+name: Deploy Services
+run-name: ${{ github.actor }} Deployed Services
+on:
+    workflow_dispatch:
+        inputs:
+            service_name:
+                description: Choose the service to start
+                required: true
+                type: choice
+                options:
+                    - All Services
+                    - Actual-Budget
+                    - Blamp
+                    - Jellyfin
+                    - Johnson
+                    - Nginx
+                    - Olympus
+                    - Pi-Hole
+    
+jobs:
+    deploy_service:
+
+        runs-on: [
+            self-hosted,
+            Linux,
+            X64,
+            home-server
+        ]
+
+        steps:
+        -   name: Changing Permissions for Script
+            run: |
+                chmod +x ./scripts/status.sh
+                if [ $? -ne 0 ]; then
+                    echo "Error: Changing permissions for status script failed";
+                    exit 1;
+                fi
+
+        -   name: Checking status
+            env:
+                SERVICE_NAME: ${{ github.event.inputs.service_name }}
+            run: |
+                echo "Checking status of $SERVICE_NAME"
+                ./scripts/status.sh "$SERVICE_NAME"
+                if [ $? -ne 0 ]; then
+                    echo "Error: Checking status failed";
+                    exit 1;
+                fi

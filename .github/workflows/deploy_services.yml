@@ -9,11 +9,13 @@ on:
                 type: choice
                 options:
                     - All Services
+                    - Actual-Budget
+                    - Blamp
                     - Jellyfin
+                    - Johnson
+                    - Nginx
                     - Olympus
                     - Pi-Hole
-                    - Nginx
-                    - Actual-Budget
             Action:
                 description: Choose the action to perform
                 required: true

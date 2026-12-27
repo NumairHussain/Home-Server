@@ -1,15 +1,18 @@
 #!/bin/bash
 
+# Gathering Inputs
 STACK=$1
 ACTION=$2
 
 # Define stack locations
 declare -A STACKS
+STACKS[Actual-Budget]="./actual-budget"
+STACKS[Blamp]="./blamp"
 STACKS[Jellyfin]="./jellyfin"
-STACKS[Pi-Hole]="./pi-hole"
+STACKS[Johnson]="./johnson"
 STACKS[Nginx]="./nginx"
 STACKS[Olympus]="./olympus"
-# STACKS[Actual-Budget]="./actual-budget"
+STACKS[Pi-Hole]="./pi-hole"
 
 working_directory="$(dirname "$0")"
 all_services_flag=false
