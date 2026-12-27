@@ -27,18 +27,7 @@ services:
       - "5055:5055"
     networks:
       - media-net
-    restart: unless-stopped
-
-  duckdns-updater:
-    image: linuxserver/duckdns
-    container_name: duckdns-updater
-    environment:
-      - PUID=0
-      - PGID=0
-      - TZ=America/New_York
-      - SUBDOMAINS=nhjellyfin
-      - TOKEN=${DUCK_DNS_TOKEN}
-    restart: unless-stopped
+    restart: unless-stopped 
 
   pia-vpn:
     image: haugene/transmission-openvpn:latest
