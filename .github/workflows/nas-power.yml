@@ -9,9 +9,9 @@ on:
                 type: choice
                 default: status
                 options:
-                - status
-                - start
-                - shutdown
+                    - Status
+                    - Start
+                    - Shutdown
 
 permissions: {}
 
