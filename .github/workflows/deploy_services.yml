@@ -54,7 +54,6 @@ jobs:
                 # Put all secrets here
                 OPENVPN_PASSWORD: ${{ secrets.OPENVPN_PASSWORD }}
                 OPENVPN_USERNAME: ${{ secrets.OPENVPN_USERNAME }}
-                DUCK_DNS_TOKEN: ${{ secrets.DUCK_DNS_TOKEN }}
                 PIHOLE_PASSWORD: ${{ secrets.PIHOLE_PASSWORD }}
             run: |
                 echo "Deploying $SERVICE_NAME with action $ACTION..."

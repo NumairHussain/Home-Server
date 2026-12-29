@@ -1,0 +1,52 @@
+name: NAS Power Management
+
+on:
+    workflow_dispatch:
+        inputs:
+            action:
+                description: Select NAS action
+                required: true
+                type: choice
+                default: status
+                options:
+                - status
+                - start
+                - shutdown
+
+permissions: {}
+
+# Disables concurrent jobs and to cancel workflows
+concurrency:
+    group: nas-power
+    cancel-in-progress: false
+
+jobs:
+    nas-power:
+        runs-on: [
+            self-hosted, 
+            Linux, 
+            X64, 
+            home-server
+        ]
+        timeout-minutes: 10
+
+        env:
+            NAS_IP: 192.168.0.186
+            NAS_MAC: ${{ vars.NAS_MAC }}
+            NAS_BROADCAST: 192.168.0.255
+            NAS_USER: nas-power
+            NAS_ACTION: ${{ inputs.action }}
+
+        steps:
+        -   name: Checkout repository
+            uses: actions/checkout@v4
+
+        -   name: Manage NAS Power
+            shell: bash
+            run: |
+                echo "Executing nas-power.sh with action: $NAS_ACTION"
+                ./scripts/nas-power.sh "$SERVICE_NAME" "$ACTION"
+                if [ $? -ne 0 ]; then
+                    echo "Error: Deployment failed";
+                    exit 1;
+                fi
