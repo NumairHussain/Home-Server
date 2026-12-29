@@ -36,7 +36,7 @@ echo ""
 
 case "$NAS_ACTION" in
 
-start)
+Start)
     if dsm_reachable; then
     echo "[OK] NAS is already online."
     exit 0
@@ -66,7 +66,7 @@ start)
     exit 1
     ;;
 
-shutdown)
+Shutdown)
     echo "[INFO] Checking SSH authentication..."
     nas_ssh check
 
@@ -105,7 +105,7 @@ shutdown)
     exit 1
     ;;
 
-status)
+Status)
     if dsm_reachable; then
     echo "[ONLINE] NAS is running."
     echo "[ONLINE] DSM is reachable."
