@@ -1,0 +1,53 @@
+name: nextcloud
+x-common: &common
+  build:
+    context: .
+    dockerfile_inline: |
+      FROM nextcloud:apache
+      # Keep www-data at UID 33. Apache and cron can resolve the NAS group by name.
+      RUN set -eu; \
+          if ! getent group 1000 >/dev/null; then groupadd -g 1000 nasfiles; fi; \
+          usermod -aG 1000 www-data; \
+          id www-data
+  group_add: ["1000"]
+  restart: "no"
+  environment:
+    POSTGRES_HOST: db
+    POSTGRES_DB: nextcloud
+    POSTGRES_USER: nextcloud
+    POSTGRES_PASSWORD: ${NC_DB_PASSWORD:?}
+    REDIS_HOST: redis
+    NEXTCLOUD_DATA_DIR: /nasdata
+    NEXTCLOUD_TRUSTED_DOMAINS: "localhost 127.0.0.1 cloud.nhstudio.dev"
+    PHP_UPLOAD_LIMIT: 10G
+  volumes:
+    - ./html:/var/www/html
+    - type: bind
+      source: /mnt/nas/nextcloud
+      target: /nasdata
+      bind:
+        create_host_path: false
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: nextcloud
+      POSTGRES_USER: nextcloud
+      POSTGRES_PASSWORD: ${NC_DB_PASSWORD:?}
+    volumes:
+      - ./postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "nextcloud"]
+      interval: 5s
+      retries: 24
+  redis:
+    image: redis:7-alpine
+    volumes: ["./redis:/data"]
+  app:
+    <<: *common
+    ports: ["127.0.0.1:8088:80"]
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started

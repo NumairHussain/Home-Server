@@ -11,8 +11,10 @@ on:
                     - All Services
                     - Actual-Budget
                     - Blamp
+                    - Immich
                     - Jellyfin
                     - Johnson
+                    - Nextcloud
                     - Nginx
                     - Olympus
                     - Pi-Hole

@@ -8,8 +8,10 @@ ACTION=$2
 declare -A STACKS
 STACKS[Actual-Budget]="./actual-budget"
 STACKS[Blamp]="./blamp"
+STACKS[Immich]="./immich"
 STACKS[Jellyfin]="./jellyfin"
 STACKS[Johnson]="./johnson"
+STACKS[Nextcloud]="./nextcloud"
 STACKS[Nginx]="./nginx"
 STACKS[Olympus]="./olympus"
 STACKS[Pi-Hole]="./pi-hole"
