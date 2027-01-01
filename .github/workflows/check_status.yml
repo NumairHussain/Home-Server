@@ -44,6 +44,7 @@ jobs:
         -   name: Checking status
             env:
                 SERVICE_NAME: ${{ github.event.inputs.service_name }}
+                SERVICES_DIRECTORY: ${{ vars.SERVICES_DIRECTORY }}
             run: |
                 echo "Checking status of $SERVICE_NAME"
                 ./scripts/status.sh "$SERVICE_NAME"
