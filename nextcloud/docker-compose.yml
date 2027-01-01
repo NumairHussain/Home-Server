@@ -8,7 +8,7 @@ services:
       POSTGRES_USER: nextcloud
       POSTGRES_PASSWORD: ${NC_DB_PASSWORD:?}
     volumes:
-      - ${SERVICES_DIRECTORY:?}/postgres:/var/lib/postgresql/data
+      - ${SERVICES_DIRECTORY:?}/nextcloud/postgres:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD", "pg_isready", "-U", "nextcloud"]
       interval: 5s
@@ -17,7 +17,7 @@ services:
   redis:
     image: redis:7-alpine
     volumes:
-      - ${SERVICES_DIRECTORY:?}/redis:/data
+      - ${SERVICES_DIRECTORY:?}/nextcloud/redis:/data
 
   app:
     container_name: nextcloud
@@ -43,7 +43,7 @@ services:
       NEXTCLOUD_TRUSTED_DOMAINS: "localhost 127.0.0.1 cloud.nhstudio.dev"
       PHP_UPLOAD_LIMIT: 10G
     volumes:
-      - ${SERVICES_DIRECTORY:?}/html:/var/www/html
+      - ${SERVICES_DIRECTORY:?}/nextcloud/html:/var/www/html
       - type: bind
         source: /mnt/nas/nextcloud
         target: /nasdata

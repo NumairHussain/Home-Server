@@ -8,7 +8,7 @@ services:
         ports:
             - "5006:5006"
         volumes:
-            - ./data:/data
+            - ${SERVICES_DIRECTORY:?}/actual-budget/data:/data
         environment:
             - TZ=America/Detroit
 

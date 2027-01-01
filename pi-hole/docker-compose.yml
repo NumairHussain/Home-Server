@@ -14,7 +14,7 @@ services:
       FTLCONF_webserver_api_password: ${PIHOLE_PASSWORD}
       FTLCONF_dns_listeningMode: 'ALL'
     volumes:
-      - ${SERVICES_DIRECTORY:?}/etc-pihole:/etc/pihole
+      - ${SERVICES_DIRECTORY:?}/pi-hole/etc-pihole:/etc/pihole
     cap_add:
       - SYS_NICE
     restart: unless-stopped

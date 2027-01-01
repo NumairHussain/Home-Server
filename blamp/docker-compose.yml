@@ -15,5 +15,5 @@ services:
       ONLINE_MODE: "TRUE"
       DIFFICULTY: "hard"
     volumes:
-      - ./data:/data
+      - ${SERVICES_DIRECTORY:?}/blamp/data:/data
     restart: unless-stopped
