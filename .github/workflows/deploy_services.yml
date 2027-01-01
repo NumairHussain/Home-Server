@@ -28,6 +28,13 @@ on:
                     - Restart
                     - Update
 
+permissions:
+    contents: read
+
+concurrency:
+    group: home-server-deploy
+    cancel-in-progress: false
+
 jobs:
     deploy_service:
         runs-on: [
@@ -39,6 +46,8 @@ jobs:
         steps:
         -   name: Checkout repository
             uses: actions/checkout@v4
+            with: 
+                persist-credentials: false
 
         -   name: Changing Permissions for Script
             run: |
@@ -50,13 +59,23 @@ jobs:
 
         -   name: Deploying Services
             env:
+                # Gathering Workflow Inputs
                 SERVICE_NAME: ${{ github.event.inputs.service_name }}
                 ACTION: ${{ github.event.inputs.Action }}
 
+                # Put all variables here
+                SERVICES_DIRECTORY: ${{ vars.SERVICES_DIRECTORY }}
+                IMMICH_DB_USERNAME: ${{ vars.IMMICH_DB_USERNAME }}
+                IMMICH_DB_DATABASE_NAME: ${{ vars.IMMICH_DB_DATABASE_NAME }}
+                IMMICH_VERSION: ${{ vars.IMMICH_VERSION }}
+
                 # Put all secrets here
-                OPENVPN_PASSWORD: ${{ secrets.OPENVPN_PASSWORD }}
-                OPENVPN_USERNAME: ${{ secrets.OPENVPN_USERNAME }}
-                PIHOLE_PASSWORD: ${{ secrets.PIHOLE_PASSWORD }}
+                OPENVPN_PASSWORD: ${{ (inputs.service_name == 'Jellyfin' || inputs.service_name == 'All Services') && secrets.OPENVPN_PASSWORD || '' }}
+                OPENVPN_USERNAME: ${{ (inputs.service_name == 'Jellyfin' || inputs.service_name == 'All Services') && secrets.OPENVPN_USERNAME || '' }}
+                PIHOLE_PASSWORD: ${{ (inputs.service_name == 'Pi-Hole' || inputs.service_name == 'All Services') && secrets.PIHOLE_PASSWORD || '' }}
+                NC_DB_PASSWORD: ${{ (inputs.service_name == 'Nextcloud' || inputs.service_name == 'All Services') && secrets.NC_DB_PASSWORD || '' }}
+                IMMICH_DB_PASSWORD: ${{ (inputs.service_name == 'Immich' || inputs.service_name == 'All Services') && secrets.IMMICH_DB_PASSWORD || '' }}
+
             run: |
                 echo "Deploying $SERVICE_NAME with action $ACTION..."
                 ./scripts/deploy.sh "$SERVICE_NAME" "$ACTION"

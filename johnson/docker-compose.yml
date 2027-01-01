@@ -24,7 +24,7 @@ services:
       TZ: "America/Detroit"
 
     volumes:
-      - ./minecraft-data:/data
+      - ${SERVICES_DIRECTORY:?}/minecraft-data:/data
 
     stdin_open: true
     tty: true

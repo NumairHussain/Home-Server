@@ -1,5 +1,7 @@
 #!/bin/bash
 
+set -e
+
 # Gathering Inputs
 STACK=$1
 ACTION=$2
@@ -31,6 +33,8 @@ else
     fi
 fi 
 
+# Disables the use of .env files
+export COMPOSE_DISABLE_ENV_FILE=1
 
 # Execute action
 case $ACTION in
@@ -62,7 +66,7 @@ case $ACTION in
         if [[ "$all_services_flag" == true ]]; then
             for key in "${!STACKS[@]}"; do
                 dir="${STACKS[$key]}"
-                echo "Stopping $key (dir=$dir)..."
+                echo "Restarting $key (dir=$dir)..."
                 (cd $dir && docker compose restart)
             done
         else
@@ -74,7 +78,7 @@ case $ACTION in
         if [[ "$all_services_flag" == true ]]; then
             for key in "${!STACKS[@]}"; do
                 dir="${STACKS[$key]}"
-                echo "Stopping $key (dir=$dir)..."
+                echo "Updating $key (dir=$dir)..."
                 (cd $dir && docker compose pull && docker compose up -d)
             done
         else

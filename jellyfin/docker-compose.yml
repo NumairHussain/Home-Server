@@ -5,9 +5,9 @@ services:
     devices:
       - /dev/dri:/dev/dri
     volumes:
-      - ./config:/config
-      - ./media:/media
-      - ./cache:/cache
+      - ${SERVICES_DIRECTORY:?}/jellyfin/config:/config
+      - ${SERVICES_DIRECTORY:?}/jellyfin/media:/media
+      - ${SERVICES_DIRECTORY:?}/jellyfin/cache:/cache
       - tool_vol:/home/numair/services/jellyfin/jellyfin-web
     ports:
       - "8096:8096"
@@ -22,7 +22,7 @@ services:
       - LOG_LEVEL=info
       - TZ=America/New_York
     volumes:
-      - ./jellyseerr/config:/app/config
+      - ${SERVICES_DIRECTORY:?}/jellyfin/jellyseerr/config:/app/config
     ports:
       - "5055:5055"
     networks:
@@ -36,8 +36,8 @@ services:
       - NET_ADMIN
     environment:
       - OPENVPN_PROVIDER=PIA
-      - OPENVPN_USERNAME=${OPENVPN_USERNAME}
-      - OPENVPN_PASSWORD=${OPENVPN_PASSWORD}
+      - OPENVPN_USERNAME=${OPENVPN_USERNAME:?}
+      - OPENVPN_PASSWORD=${OPENVPN_PASSWORD:?}
       - OPENVPN_OPTS=--inactive 3600 --ping 10 --ping-exit 60
       - TZ=America/New_York
       - PUID=0
@@ -54,9 +54,9 @@ services:
       - PGID=0
       - TZ=America/New_York
     volumes:
-      - ./sonarr/config:/config
-      - ./media:/media
-      - ./downloads:/downloads
+      - ${SERVICES_DIRECTORY:?}/jellyfin/sonarr/config:/config
+      - ${SERVICES_DIRECTORY:?}/jellyfin/media:/media
+      - ${SERVICES_DIRECTORY:?}/jellyfin/downloads:/downloads
     ports:
       - "8989:8989"
     depends_on:
@@ -73,9 +73,9 @@ services:
       - PGID=0
       - TZ=America/New_York
     volumes:
-      - ./radarr/config:/config
-      - ./media:/media
-      - ./downloads:/downloads
+      - ${SERVICES_DIRECTORY:?}/jellyfin/radarr/config:/config
+      - ${SERVICES_DIRECTORY:?}/jellyfin/media:/media
+      - ${SERVICES_DIRECTORY:?}/jellyfin/downloads:/downloads
     ports:
       - "7878:7878"
     depends_on:
@@ -92,9 +92,9 @@ services:
       - PGID=0
       - TZ=America/New_York
     volumes:
-      - ./lidarr/config:/config
-      - ./media:/media
-      - ./downloads:/downloads
+      - ${SERVICES_DIRECTORY:?}/jellyfin/lidarr/config:/config
+      - ${SERVICES_DIRECTORY:?}/jellyfin/media:/media
+      - ${SERVICES_DIRECTORY:?}/jellyfin/downloads:/downloads
     ports:
       - "8686:8686"
     depends_on:
@@ -111,7 +111,7 @@ services:
       - PGID=0
       - TZ=America/New_York
     volumes:
-      - ./prowlarr/config:/config
+      - ${SERVICES_DIRECTORY:?}/jellyfin/prowlarr/config:/config
     ports:
       - "9696:9696"
     depends_on:
@@ -129,8 +129,8 @@ services:
       - TZ=America/New_York
       - WEBUI_PORT=8080
     volumes:
-      - ./qbittorrent/config:/config
-      - ./downloads:/downloads
+      - ${SERVICES_DIRECTORY:?}/jellyfin/qbittorrent/config:/config
+      - ${SERVICES_DIRECTORY:?}/jellyfin/downloads:/downloads
     ports:
       - "8080:8080"
     depends_on:
@@ -148,6 +148,5 @@ volumes:
     driver: local
     driver_opts:
       type: none
-      device: /home/numair/services/jellyfin/jellyfin-web
+      device: ${SERVICES_DIRECTORY:?}/jellyfin/jellyfin-web
       o: bind
-
