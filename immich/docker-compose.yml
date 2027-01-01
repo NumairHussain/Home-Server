@@ -27,6 +27,8 @@ services:
     restart: "no"
     healthcheck:
       disable: false
+    devices:
+      - /dev/dri:/dev/dri
     networks:
       - default
       - media-net
