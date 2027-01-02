@@ -41,16 +41,20 @@ trap 'rm -rf -- "$TEMP"' EXIT
 mkdir "$TEMP/documents"
 
 if ! git ls-tree -r --name-only "$REVISION" |
-    grep -E '(^|/)docker-compose\.yml$|^scripts/.*\.sh$|^\.github/workflows/.*\.yml$|^nginx/nginx\.conf$' \
-    > "$TEMP/paths.txt"; then
+    grep -E '(^|/)docker-compose\.yml$|^scripts/.*\.sh$|^\.github/workflows/.*\.yml$|^nginx/nginx\.conf$|\.md$'    > "$TEMP/paths.txt"; then
     echo "No matching source files (or Git failed). Nothing was reset."
     exit 1
 fi
 
 while IFS= read -r path; do
-    # Flatten repo paths so each file has a unique, visible Markdown filename.
-    filename="${path//\//__}.md"
+    # Flatten the repository path into a single filename.
+    filename="${path//\//__}"
     filename="${filename#.}"
+
+    # Only append .md if the source isn't already Markdown.
+    if [[ "$filename" != *.md ]]; then
+        filename="$filename.md"
+    fi
 
     # Protect against two source paths producing the same filename.
     document="$TEMP/documents/$filename"
