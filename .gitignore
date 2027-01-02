@@ -46,6 +46,9 @@ olympus-server
 # Pi-hole etc files 
 pi-hole/etc-pihole
 
+# Potter
+potter/data/
+
 # Github Runner Worker
 github-runner/_work
 github-runner/runner-config
