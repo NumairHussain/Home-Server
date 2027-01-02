@@ -1,0 +1,52 @@
+name: Potter Knowledge Sync
+
+on:
+    workflow_dispatch:
+        inputs:
+            apply:
+                description: Apply changes (unchecked = dry run)
+                type: boolean
+                default: false
+    push:
+        branches:
+            - main
+        paths:
+            - '**/docker-compose.yml'
+            - 'scripts/**/*.sh'
+            - '.github/workflows/*.yml'
+            - 'nginx/nginx.conf'
+
+permissions:
+    contents: read
+
+concurrency:
+    group: potter-knowledge-sync
+    cancel-in-progress: false
+
+jobs:
+    sync:
+        if: github.ref == 'refs/heads/main'
+        runs-on: [self-hosted, Linux, X64, home-server]
+        timeout-minutes: 30
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+              with:
+                  fetch-depth: 0
+                  persist-credentials: false
+
+            - name: Synchronize Home Server knowledge
+              env:
+                  POTTER_WEBUI_API_KEY: ${{ secrets.POTTER_WEBUI_API_KEY }}
+                  POTTER_KNOWLEDGE_ID: 902f4c78-5217-4e9e-9e99-c15b950732b8
+                  APPLY_CHANGES: ${{ (github.event_name == 'push' && vars.POTTER_SYNC_AUTOMATIC == 'true') || (github.event_name == 'workflow_dispatch' && inputs.apply) }}
+              run: |
+                  if [[ "$APPLY_CHANGES" == "true" ]]; then
+                      if [[ "$(git rev-parse HEAD)" != "$(git rev-parse refs/remotes/origin/main)" ]]; then
+                          echo "Refusing to apply a checkout older than origin/main."
+                          exit 1
+                      fi
+                      bash scripts/potter-sync.sh --apply
+                  else
+                      bash scripts/potter-sync.sh --dry-run
+                  fi
